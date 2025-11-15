@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestro Equipo | EcoRutas </title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .team-hero {
+            margin-top: 80px;
+            padding: 80px 0 60px;
+            background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .team-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            background: var(--white);
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-bottom: 24px;
+        }
+        .back-button:hover {
+            background: var(--primary-ultra-light);
+        }
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+        .team-member {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+        .team-member:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 12px 40px var(--shadow-md);
+        }
+        .member-image {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            background: var(--gray-ultralight);
+        }
+        .member-content {
+            padding: 32px;
+        }
+        .member-name {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+        .member-role {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 16px;
+        }
+        .member-bio {
+            font-size: 15px;
+            color: var(--text-light);
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+        .member-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+        .skill-badge {
+            background: var(--primary-ultra-light);
+            color: var(--primary-dark);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .member-contact {
+            display: flex;
+            gap: 16px;
+        }
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .contact-icon:hover {
+            background: var(--primary-dark);
+            transform: scale(1.1);
+        }
+        .stats-section {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 4px 20px var(--shadow);
+            margin-bottom: 60px;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 32px;
+            margin-top: 32px;
+        }
+        .stat-item {
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1;
+            margin-bottom: 12px;
+        }
+        .stat-label {
+            font-size: 16px;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <nav class="nav container">
+            <div class="nav-logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                    <path d="M16 4L4 10V20C4 25.5228 9.37258 28 16 28C22.6274 28 28 25.5228 28 20V10L16 4Z" fill="#10b981"/>
+                    <path d="M16 12V22M12 16L16 20L20 16" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>EcoRutas </span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Volver al inicio</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="team-hero">
+        <div class="container">
+            <a href="index.html" class="back-button">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M5 12l7 7m-7-7l7-7"/>
+                </svg>
+                Volver
+            </a>
+            <h1 class="section-title" style="margin-bottom: 16px;">Nuestro Equipo</h1>
+            <p class="section-description" style="max-width: 100%;">Profesionales comprometidos con la innovación tecnológica para la gestión sostenible de residuos en Colombia</p>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section style="padding: 60px 0;">
+        <div class="container">
+            <div class="stats-section">
+                <h2 style="font-size: 32px; font-weight: 800; text-align: center; margin-bottom: 16px;">Nuestra Experiencia</h2>
+                <p style="text-align: center; color: var(--text-light); margin-bottom: 24px;">Datos que respaldan nuestro compromiso</p>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number">15+</div>
+                        <div class="stat-label">Años de experiencia</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">25+</div>
+                        <div class="stat-label">Municipios asesorados</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Proyectos exitosos</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">50K+</div>
+                        <div class="stat-label">Toneladas optimizadas</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Team Members -->
+            <div class="team-grid">
+                <!-- Member 1 -->
+                <div class="team-member">
+                    <img src="https://i.ibb.co/QvrPvmXT/216fb5bf-54ea-4399-8c42-d158c77acc0b.jpg" alt="Director de Proyecto" class="member-image">
+                    <div class="member-content">
+                        <h3 class="member-name">Sara Vanessa Arcos Agudelo</h3>
+                        <p class="member-role">Directora Administrativa</p>
+                        <p class="member-bio">Soy Sara Vanessa Arcos Agudelo, futura Tecnóloga en Gestión Logística con una sólida formación en Contabilización Financiera y Administración. Mis habilidades técnicas se centran en la gestión administrativa, la atención al cliente y el manejo eficiente de inventarios. Esta base de conocimientos me permite aplicar una visión integral en los procesos, combinando la optimización operativa logística con la responsabilidad financiera y la visión gerencial.</p>
+                        <div class="member-skills">
+                            <span class="skill-badge">Gestión de proyectos</span>
+                            <span class="skill-badge">Normatividad ambiental</span>
+                            <span class="skill-badge">Tegnologia Gestion Logistica Empresarial</span>
+                            <span class="skill-badge">Liderazgo</span>
+                        </div>
+                        <div class="member-contact">
+                            <div class="contact-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                </svg>
+                            </div>
+                            <div class="contact-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/>
+                                    <circle cx="4" cy="4" r="2"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Member 2 -->
+                <div class="team-member">
+                    <img src="https://i.ibb.co/1fNYKj2Q/6b918e48-d333-446d-86d9-4ceeb0f739e4.jpg" alt="Desarrolladora Full Stack" class="member-image">
+                    <div class="member-content">
+                        <h3 class="member-name">Sebastian Jose Moreno Restrepo</h3>
+                        <p class="member-role">Desarrolladora Full Stack</p>
+                        <p class="member-bio">Sebastian poseo conocimientos sólidos en lenguajes de programación como Python, Kotlin y Flutter, con nociones introductorias en JavaScript. Ha aplicado estos lenguajes en el desarrollo de proyectos prácticos, utilizando herramientas y frameworks como TensorFlow, Pandas, Tkinter, MinMaxScaler y StandardScaler. Su experiencia incluye el trabajo con modelos de aprendizaje profundo, preprocesamiento avanzado de datos, interfaces gráficas en tiempo real e integración con hardware como Arduino, demostrando su capacidad para crear soluciones tecnológicas innovadoras y funcionales.</p>
+                        <div class="member-skills">
+                            <span class="skill-badge">kotlin</span>
+                            <span class="skill-badge">Python</span>
+                            <span class="skill-badge">Node Js</span>
+                            <span class="skill-badge">Flutter</span>
+                            <span class="skill-badge">TensorFlow</span>
+                            <span class="skill-badge">Pandas</span>
+                            <span class="skill-badge">MinMaxScaler </span>                
+                        </div>
+                        <div class="member-contact">
+                            <div class="contact-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                </svg>
+                            </div>
+                            <div class="contact-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/>
+                                    <circle cx="4" cy="4" r="2"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Member 3 -->
+                <div class="team-member">
+                    <img src="https://i.ibb.co/5hZpgRz6/5770dfa0-49b0-476d-882c-65e0dcde2fb5.jpg" alt="Científico de Datos" class="member-image">
+                    <div class="member-content">
+                        <h3 class="member-name">Julián Fernando Atoy Galindez</h3>
+                        <p class="member-role">Director Administrativo</p>
+                        <p class="member-bio">Soy Julián Fernando Atoy Galindez, un joven profesional de 26 años con una sólida formación y experiencia en el área logística, actualmente desempeñándome como PRM en el Grupo Éxito en Cali, Valle del Cauca.
+
+Me apasiona la optimización de procesos y la gestión eficiente de inventarios, aplicando mis conocimientos en Excel avanzado, Power BI, WMS y herramientas ofimáticas para impulsar la productividad, la toma de decisiones basadas en datos.
+
+Me caracterizo por ser una persona responsable, analítica y orientada a los resultados, con gran capacidad para trabajar en equipo y adaptarme a nuevos retos. Busco siempre aprender, innovar y aportar soluciones que mejoren el desempeño logístico que contribuyan al crecimiento de la organización.</p>
+                        <div class="member-skills">
+                            <span class="skill-badge">Power BI</span>
+                            <span class="skill-badge">Gestión de proyectos</span>
+                            <span class="skill-badge">Tegnologia Gestion Logistica Empresarial</span>
+                            <span class="skill-badge">Análisis predictivo</span>
+                        </div>
+                        <div class="member-contact">
+                            <div class="contact-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                </svg>
+                            </div>
+                            <div class="contact-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/>
+                                    <circle cx="4" cy="4" r="2"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Member 4 -->
+                <div class="team-member">
+                    <img src="https://i.ibb.co/cch4BcLj/03cc445e-fe56-422f-ade2-ca23d4842157.jpg" alt="Especialista UX/UI" class="member-image">
+                    <div class="member-content">
+                        <h3 class="member-name">Juan Pablo Marin Barco</h3>
+                        <p class="member-role">Desarrollador Full Stack</p>
+                        <p class="member-bio">Soy un desarrollador en formación con sólidos conocimientos en tecnologías modernas como Java Spring Boot, Angular 20, Docker, GitLab y bases de datos PostgreSQL. Me apasiona el desarrollo de software y la creación de soluciones web eficientes, escalables y bien estructuradas. Tengo experiencia trabajando con arquitecturas basadas en microservicios, control de versiones y metodologías ágiles, lo que me permite adaptarme fácilmente a entornos colaborativos y enfocados en resultados. Busco seguir creciendo profesionalmente, aportar valor a los proyectos y aprender de cada desafío tecnológico que se presente.</p>
+                        <div class="member-skills">
+                            <span class="skill-badge">Python</span>
+                            <span class="skill-badge">Angular 20</span>
+                            <span class="skill-badge">Java 17</span>
+                            <span class="skill-badge">Bases de datos Posgress SQL</span>
+                            <span class="skill-badge">JavaScript</span>
+                            <span class="skill-badge">Metodologias Agiles Scrum Master</span>
+                        </div>
+                        <div class="member-contact">
+                            <div class="contact-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                </svg>
+                            </div>
+                            <div class="contact-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/>
+                                    <circle cx="4" cy="4" r="2"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section style="padding: 80px 0; background: var(--dark); color: white;">
+        <div class="container" style="text-align: center;">
+            <h2 style="font-size: 38px; font-weight: 800; margin-bottom: 20px;">¿Listo para optimizar tu sistema de recolección?</h2>
+            <p style="font-size: 18px; color: var(--gray-light); margin-bottom: 32px; max-width: 600px; margin-left: auto; margin-right: auto;">Contáctanos y descubre cómo podemos transformar la gestión de residuos en tu municipio</p>
+            <a href="index.html#contacto" class="btn btn-primary">Contactar al equipo</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                            <path d="M16 4L4 10V20C4 25.5228 9.37258 28 16 28C22.6274 28 28 25.5228 28 20V10L16 4Z" fill="#10b981"/>
+                            <path d="M16 12V22M12 16L16 20L20 16" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>EcoRutas</span>
+                    </div>
+                    <p>Sistema digital de optimización de rutas de recolección de residuos sólidos para el municipio de Yumbo.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 EcoRutas . Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cumplimiento Normativo y Ecología | EcoRutas</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .eco-hero {
+            margin-top: 80px;
+            padding: 80px 0 60px;
+            background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .eco-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            background: var(--white);
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-bottom: 24px;
+        }
+        .back-button:hover {
+            background: var(--primary-ultra-light);
+        }
+        .eco-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 32px;
+            margin-top: 60px;
+        }
+        .eco-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .eco-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px var(--shadow-md);
+        }
+        .eco-image {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            background: var(--gray-ultralight);
+        }
+        .eco-content {
+            padding: 32px;
+        }
+        .eco-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 16px;
+        }
+        .eco-description {
+            font-size: 15px;
+            color: var(--text-light);
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+        .eco-stats {
+            display: flex;
+            gap: 20px;
+            padding-top: 20px;
+            border-top: 2px solid var(--border);
+        }
+        .eco-stat {
+            flex: 1;
+            text-align: center;
+        }
+        .eco-stat-number {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+        .eco-stat-label {
+            font-size: 12px;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+        .principles-section {
+            background: white;
+            border-radius: 20px;
+            padding: 48px;
+            box-shadow: 0 4px 20px var(--shadow);
+            margin-bottom: 60px;
+        }
+        .principles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 32px;
+            margin-top: 40px;
+        }
+        .principle-item {
+            text-align: center;
+            padding: 24px;
+            background: var(--primary-ultra-light);
+            border-radius: 16px;
+            transition: transform 0.3s ease;
+        }
+        .principle-item:hover {
+            transform: scale(1.05);
+        }
+        .principle-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+        }
+        .principle-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 12px;
+        }
+        .principle-description {
+            font-size: 14px;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+        .impact-banner {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border-radius: 20px;
+            padding: 60px;
+            text-align: center;
+            margin: 60px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .impact-banner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+        .impact-title {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        .impact-description {
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto 32px;
+            position: relative;
+            line-height: 1.7;
+        }
+        .impact-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 32px;
+            margin-top: 40px;
+            position: relative;
+        }
+        .impact-stat {
+            text-align: center;
+        }
+        .impact-stat-number {
+            font-size: 56px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+        .impact-stat-label {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <nav class="nav container">
+            <div class="nav-logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                    <path d="M16 4L4 10V20C4 25.5228 9.37258 28 16 28C22.6274 28 28 25.5228 28 20V10L16 4Z" fill="#10b981"/>
+                    <path d="M16 12V22M12 16L16 20L20 16" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>EcoRutas</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Volver al inicio</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="eco-hero">
+        <div class="container">
+            <a href="index.html" class="back-button">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M5 12l7 7m-7-7l7-7"/>
+                </svg>
+                Volver
+            </a>
+            <h1 class="section-title" style="margin-bottom: 16px;">Compromiso Ambiental y Normatividad</h1>
+            <p class="section-description" style="max-width: 100%;">Promoviendo la economía circular, el reciclaje responsable y el cumplimiento de la normatividad ambiental colombiana para un futuro sostenible</p>
+        </div>
+    </section>
+
+    <!-- Impact Banner -->
+    <section style="padding: 60px 0;">
+        <div class="container">
+            <div class="impact-banner">
+                <h2 class="impact-title">🌱 Nuestro Impacto Ambiental</h2>
+                <p class="impact-description">Cada ruta optimizada contribuye directamente a la reducción de emisiones de CO₂, ahorro de combustible y mejora de la calidad del aire en nuestros municipios.</p>
+                <div class="impact-stats">
+                    <div class="impact-stat">
+                        <div class="impact-stat-number">32%</div>
+                        <div class="impact-stat-label">Reducción de CO₂</div>
+                    </div>
+                    <div class="impact-stat">
+                        <div class="impact-stat-number">45%</div>
+                        <div class="impact-stat-label">Material reciclado</div>
+                    </div>
+                    <div class="impact-stat">
+                        <div class="impact-stat-number">100%</div>
+                        <div class="impact-stat-label">Cumplimiento normativo</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ecology Cards -->
+    <section style="padding: 60px 0; background: var(--gray-ultralight);">
+        <div class="container">
+            <h2 style="font-size: 38px; font-weight: 800; text-align: center; margin-bottom: 16px;">Gestión Sostenible de Residuos</h2>
+            <p style="text-align: center; color: var(--text-light); margin-bottom: 48px; max-width: 700px; margin-left: auto; margin-right: auto;">Implementamos prácticas ambientales responsables en cada etapa del proceso de recolección</p>
+            
+            <div class="eco-grid">
+                <div class="eco-card">
+                    <img src="https://images.unsplash.com/photo-1604187351574-c75ca79f5807?w=800&h=600&fit=crop" alt="Reciclaje" class="eco-image">
+                    <div class="eco-content">
+                        <h3 class="eco-title">Separación en la Fuente</h3>
+                        <p class="eco-description">Promovemos la separación correcta de residuos desde el origen: orgánicos, reciclables, no aprovechables y peligrosos, cumpliendo con la Resolución 2184 de 2019.</p>
+                        <div class="eco-stats">
+                            <div class="eco-stat">
+                                <div class="eco-stat-number">4</div>
+                                <div class="eco-stat-label">Categorías</div>
+                            </div>
+                            <div class="eco-stat">
+                                <div class="eco-stat-number">85%</div>
+                                <div class="eco-stat-label">Eficiencia</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="eco-card">
+                    <img src="https://images.unsplash.com/photo-1611284446314-60a58ac0deb9?w=800&h=600&fit=crop" alt="Contenedores de reciclaje" class="eco-image">
+                    <div class="eco-content">
+                        <h3 class="eco-title">Economía Circular</h3>
+                        <p class="eco-description">Implementamos la Estrategia Nacional de Economía Circular, transformando residuos en recursos y cerrando el ciclo de vida de los materiales.</p>
+                        <div class="eco-stats">
+                            <div class="eco-stat">
+                                <div class="eco-stat-number">65%</div>
+                                <div class="eco-stat-label">Aprovechamiento</div>
+                            </div>
+                            <div class="eco-stat">
+                                <div class="eco-stat-number">100+</div>
+                                <div class="eco-stat-label">Toneladas/mes</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="eco-card">
+                    <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=800&h=600&fit=crop" alt="Gestión de residuos" class="eco-image">
+                    <div class="eco-content">
+                        <h3 class="eco-title">Rutas Selectivas</h3>
+                        <p class="eco-description">Diseñamos rutas diferenciadas para cada tipo de residuo, maximizando la recuperación de materiales reciclables y reduciendo la contaminación cruzada.</p>
+                        <div class="eco-stats">
+                            <div class="eco-stat">
+                                <div class="eco-stat-number">8</div>
+                                <div class="eco-stat-label">Rutas activas</div>
+                            </div>
+                            <div class="eco-stat">
+                                <div class="eco-stat-number">98%</div>
+                                <div class="eco-stat-label">Cobertura</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="eco-card">
+                    <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=800&h=600&fit=crop" alt="Conciencia ambiental" class="eco-image">
+                    <div class="eco-content">
+                        <h3 class="eco-title">Educación Ambiental</h3>
+                        <p class="eco-description">Desarrollamos programas de sensibilización para comunidades, promoviendo hábitos responsables de consumo, reducción y reutilización de residuos.</p>
+                        <div class="eco-stats">
+                            <div class="eco-stat">
+                                <div class="eco-stat-number">5K+</div>
+                                <div class="eco-stat-label">Personas</div>
+                            </div>
+                            <div class="eco-stat">
+                                <div class="eco-stat-number">50+</div>
+                                <div class="eco-stat-label">Talleres</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="eco-card">
+                    <img src="https://images.unsplash.com/photo-1528122819723-9dca3a31295d?w=800&h=600&fit=crop" alt="Sostenibilidad" class="eco-image">
+                    <div class="eco-content">
+                        <h3 class="eco-title">Reducción de Huella de Carbono</h3>
+                        <p class="eco-description">Optimizamos rutas para minimizar emisiones de gases contaminantes, contribuyendo al cumplimiento de las metas nacionales de cambio climático.</p>
+                        <div class="eco-stats">
+                            <div class="eco-stat">
+                                <div class="eco-stat-number">-32%</div>
+                                <div class="eco-stat-label">CO₂</div>
+                            </div>
+                            <div class="eco-stat">
+                                <div class="eco-stat-number">250</div>
+                                <div class="eco-stat-label">Ton CO₂/año</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="eco-card">
+                    <img src="https://images.unsplash.com/photo-1732135298090-8394069be686?w=800&h=600&fit=crop" alt="Naturaleza limpia" class="eco-image">
+                    <div class="eco-content">
+                        <h3 class="eco-title">Protección de Ecosistemas</h3>
+                        <p class="eco-description">Garantizamos la disposición final adecuada de residuos, evitando la contaminación de ríos, suelos y áreas naturales protegidas.</p>
+                        <div class="eco-stats">
+                            <div class="eco-stat">
+                                <div class="eco-stat-number">100%</div>
+                                <div class="eco-stat-label">Cumplimiento</div>
+                            </div>
+                            <div class="eco-stat">
+                                <div class="eco-stat-number">0</div>
+                                <div class="eco-stat-label">Vertimientos</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Principles Section -->
+    <section style="padding: 80px 0;">
+        <div class="container">
+            <div class="principles-section">
+                <h2 style="font-size: 38px; font-weight: 800; text-align: center; margin-bottom: 16px;">Principios de la Economía Circular</h2>
+                <p style="text-align: center; color: var(--text-light); margin-bottom: 24px;">Las 3R + 2 que guían nuestra gestión sostenible</p>
+                
+                <div class="principles-grid">
+                    <div class="principle-item">
+                        <div class="principle-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                                <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                                <line x1="12" y1="22.08" x2="12" y2="12"/>
+                            </svg>
+                        </div>
+                        <h3 class="principle-title">Reducir</h3>
+                        <p class="principle-description">Minimizar la generación de residuos desde el origen mediante consumo consciente y responsable</p>
+                    </div>
+
+                    <div class="principle-item">
+                        <div class="principle-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M17 1l4 4-4 4"/>
+                                <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+                                <path d="M7 23l-4-4 4-4"/>
+                                <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+                            </svg>
+                        </div>
+                        <h3 class="principle-title">Reutilizar</h3>
+                        <p class="principle-description">Dar una segunda vida a productos y materiales antes de desecharlos</p>
+                    </div>
+
+                    <div class="principle-item">
+                        <div class="principle-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                                <circle cx="12" cy="12" r="4"/>
+                            </svg>
+                        </div>
+                        <h3 class="principle-title">Reciclar</h3>
+                        <p class="principle-description">Transformar residuos en nuevos productos mediante procesos industriales</p>
+                    </div>
+
+                    <div class="principle-item">
+                        <div class="principle-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                            </svg>
+                        </div>
+                        <h3 class="principle-title">Recuperar</h3>
+                        <p class="principle-description">Aprovechar energéticamente residuos que no pueden ser reciclados</p>
+                    </div>
+
+                    <div class="principle-item">
+                        <div class="principle-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                            </svg>
+                        </div>
+                        <h3 class="principle-title">Reparar</h3>
+                        <p class="principle-description">Extender la vida útil de productos mediante mantenimiento y reparación</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Normatividad Section -->
+    <section style="padding: 60px 0; background: var(--gray-ultralight);">
+        <div class="container">
+            <h2 style="font-size: 38px; font-weight: 800; text-align: center; margin-bottom: 16px;">Marco Normativo Colombiano</h2>
+            <p style="text-align: center; color: var(--text-light); margin-bottom: 48px; max-width: 700px; margin-left: auto; margin-right: auto;">Cumplimos con toda la normatividad ambiental vigente en Colombia</p>
+            
+            <div class="normativa-box" style="background: white; padding: 40px; border-radius: 16px; box-shadow: 0 4px 20px var(--shadow);">
+                <div class="normativa-items">
+                    <div class="normativa-item">
+                        <strong>Decreto 2981 de 2013</strong>
+                        <span>Prestación del servicio público de aseo</span>
+                    </div>
+                    <div class="normativa-item">
+                        <strong>Resolución CRA 720 de 2015</strong>
+                        <span>Frecuencias de recolección por estrato socioeconómico</span>
+                    </div>
+                    <div class="normativa-item">
+                        <strong>Resolución 1407 de 2018</strong>
+                        <span>Metas de aprovechamiento y economía circular</span>
+                    </div>
+                    <div class="normativa-item">
+                        <strong>Resolución 2184 de 2019</strong>
+                        <span>Código de colores para separación en la fuente</span>
+                    </div>
+                    <div class="normativa-item">
+                        <strong>Ley 2173 de 2021</strong>
+                        <span>Economía circular y gestión integral de residuos</span>
+                    </div>
+                    <div class="normativa-item">
+                        <strong>Decreto 596 de 2016</strong>
+                        <span>Esquema de aprovechamiento de residuos sólidos</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section style="padding: 80px 0;">
+        <div class="container" style="text-align: center;">
+            <h2 style="font-size: 38px; font-weight: 800; margin-bottom: 20px;">Juntos por un futuro más verde</h2>
+            <p style="font-size: 18px; color: var(--text-light); margin-bottom: 32px; max-width: 600px; margin-left: auto; margin-right: auto;">Únete a nosotros en la construcción de un sistema de gestión de residuos sostenible y eficiente</p>
+            <a href="index.html#contacto" class="btn btn-primary">Contáctanos</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                            <path d="M16 4L4 10V20C4 25.5228 9.37258 28 16 28C22.6274 28 28 25.5228 28 20V10L16 4Z" fill="#10b981"/>
+                            <path d="M16 12V22M12 16L16 20L20 16" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>EcoRutas</span>
+                    </div>
+                    <p>Sistema digital de optimización de rutas de recolección de residuos sólidos para el municipio de Yumbo.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 EcoRutas. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
